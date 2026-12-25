@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عربية الفول - الشيف مريم</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d35400">
+<link rel="apple-touch-icon" href="icon.jpg">
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 55%, #F4E1C1 55%, #D9B382 100%);
+  }
+  #start-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    text-align: center;
+  }
+  .mariam-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 360px;
+    width: 100%;
+  }
+  .mariam-img {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 10px 25px rgba(139, 69, 19, 0.25);
+    background: #fff;
+  }
+  .speech-btn {
+    background: #d35400;
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 22px;
+    padding: 16px 22px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.5;
+    box-shadow: 0 8px 20px rgba(211, 84, 0, 0.35);
+    cursor: pointer;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  #game-screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(93, 58, 26, 0.9);
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    z-index: 10;
+  }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 5px 12px;
+    border-radius: 14px;
+  }
+  #timer-badge { background: #27ae60; min-width: 72px; text-align: center; }
+  #timer-badge.warn { background: #f39c12; }
+  #timer-badge.danger { background: #e74c3c; }
+  .customer-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 8px;
+  }
+  #customer-wrapper {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 0.3s ease-out;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .order-bubble {
+    width: 135px;
+    height: 76px;
+    background: #ffffff;
+    border: 3px solid #5d3a1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    margin-bottom: 6px;
+    font-size: 2rem;
+    position: relative;
+  }
+  .order-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 8px 0;
+    border-style: solid;
+    border-color: #5d3a1a transparent transparent transparent;
+  }
+  .customer-figure { font-size: 4.5rem; line-height: 1; }
+  #prep-rect {
+    display: none;
+    width: 90%;
+    max-width: 340px;
+    height: 82px;
+    background: #fffdf5;
+    border: 4px dashed #d35400;
+    border-radius: 16px;
+    margin: 0 auto 10px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px 14px;
+  }
+  .prep-plate { position: relative; width: 76px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; }
+  .prep-plate .layer { position: absolute; font-size: 1.55rem; }
+  .layer-foul { bottom: 14px; font-size: 1.8rem !important; }
+  .layer-oil { top: 4px; left: 6px; }
+  .layer-salt { top: 4px; right: 6px; }
+  .layer-lemon { bottom: 2px; right: 0; }
+  .prep-bread { font-size: 2.8rem; }
+  .cart {
+    background: linear-gradient(180deg, #a0522d 0%, #6e351a 100%);
+    border-top: 8px solid #d4a373;
+    padding: 12px 10px 18px;
+  }
+  .cart-title { text-align: center; color: #ffeaa7; font-weight: 800; font-size: 1rem; margin-bottom: 10px; }
+  .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 0 auto; }
+  .item-btn {
+    background: #fff8e7;
+    border: 3px solid #d4a373;
+    border-radius: 16px;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  .item-btn.done { background: #d5f5e3; border-color: #27ae60; opacity: 0.7; }
+  .item-icon { font-size: 2rem; line-height: 1.1; }
+  .item-label { font-size: 0.85rem; font-weight: 800; color: #4e2a0c; }
+  .item-count {
+    position: absolute; top: -7px; left: -7px; background: #e74c3c; color: #fff;
+    font-size: 0.8rem; font-weight: 800; width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
+  }
+  #feedback-popup {
+    position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.95); border: 4px solid #d35400; border-radius: 24px;
+    padding: 18px 28px; text-align: center; z-index: 50; display: none;
+  }
+  #feedback-icon { font-size: 3.6rem; display: block; }
+  #feedback-text { font-size: 1.4rem; font-weight: 900; color: #5d3a1a; margin-top: 6px; }
+  #end-screen {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+    display: none; align-items: center; justify-content: center; z-index: 120; padding: 20px;
+  }
+  .end-card { background: #fff8e7; border: 5px solid #d35400; border-radius: 24px; padding: 26px 22px; text-align: center; max-width: 340px; width: 100%; }
+  .end-score { font-size: 2.2rem; font-weight: 900; color: #27ae60; margin: 12px 0; }
+  .restart-btn { background: #27ae60; color: #fff; border: none; border-radius: 16px; padding: 14px 28px; font-size: 1.15rem; font-weight: 800; cursor: pointer; width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="start-screen">
+  <div class="mariam-container">
+    <img src="mariam.jpg" alt="الشيف مريم" class="mariam-img" onerror="this.style.display='none'">
+    <button class="speech-btn" id="start-btn">السلام عليكم<br>هنحضر مع بعض أحلى فطار</button>
+  </div>
+</div>
+
+<div id="game-screen">
+  <div class="top-bar">
+    <div class="badge">النقاط: <span id="score">0</span></div>
+    <div class="badge" id="timer-badge">⏱ <span id="timer">0</span> ث</div>
+    <div class="badge">الأطباق: <span id="plates-left">10</span></div>
+  </div>
+  <div class="customer-area">
+    <div id="customer-wrapper">
+      <div class="order-bubble"><span>🍲</span><span>🫓</span></div>
+      <div class="customer-figure" id="customer-emoji">👨</div>
+    </div>
+  </div>
+  <div id="prep-rect">
+    <div class="prep-plate" id="prep-plate-box" style="display:none;">
+      <span>🍽️</span>
+      <span class="layer layer-foul" id="layer-foul" style="display:none;">🫘</span>
+      <span class="layer layer-oil" id="layer-oil" style="display:none;">💧</span>
+      <span class="layer layer-salt" id="layer-salt" style="display:none;">🧂</span>
+      <span class="layer layer-lemon" id="layer-lemon" style="display:none;">🍋</span>
+    </div>
+    <div class="prep-bread" id="prep-bread-box" style="display:none;">🫓</div>
+  </div>
+  <div class="cart">
+    <div class="cart-title">🛒 عربية الفول - الشيف مريم</div>
+    <div class="items-grid">
+      <button class="item-btn" id="btn-plate"><span class="item-count" id="count-plates">10</span><span class="item-icon">🍽️</span><span class="item-label">أطباق</span></button>
+      <button class="item-btn" id="btn-foul"><span class="item-icon">🏺</span><span class="item-label">قدرة فول</span></button>
+      <button class="item-btn" id="btn-oil"><span class="item-icon">🫙</span><span class="item-label">زيت</span></button>
+      <button class="item-btn" id="btn-salt"><span class="item-icon">🧂</span><span class="item-label">ملح</span></button>
+      <button class="item-btn" id="btn-lemon"><span class="item-icon">🍋</span><span class="item-label">ليمون</span></button>
+      <button class="item-btn" id="btn-bread"><span class="item-count" id="count-bread">10</span><span class="item-icon">🫓</span><span class="item-label">عيش بلدي</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="feedback-popup"><span id="feedback-icon"></span><div id="feedback-text"></div></div>
+<div id="end-screen">
+  <div class="end-card">
+    <h2>أحسنت يا شيف مريم! 🎉</h2>
+    <p>انتهت جميع الأطباق الـ 10 بنجاح</p>
+    <div class="end-score"><span id="final-score">0</span> نقطة</div>
+    <button class="restart-btn" onclick="location.reload()">العب مرة أخرى</button>
+  </div>
+</div>
+
+<script>
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, dur, type = 'sine') {
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch(e) {}
+  }
+
+  let plates = 10, bread = 10, score = 0, elapsed = 0, timerInterval = null, customerActive = false, angryShown = false;
+  const customers = ['👨', '🧔', '👨‍🦱', '👨‍🦳', '👷'];
+  let state = { plate: false, foul: false, oil: false, salt: false, lemon: false, bread: false };
+
+  const elStart = document.getElementById('start-screen'), elGame = document.getElementById('game-screen');
+  const elCustomer = document.getElementById('customer-wrapper'), elCustomerEmoji = document.getElementById('customer-emoji');
+  const elPrepRect = document.getElementById('prep-rect'), elTimer = document.getElementById('timer');
+  const elTimerBadge = document.getElementById('timer-badge'), elScore = document.getElementById('score');
+  const elPlatesLeft = document.getElementById('plates-left'), elCountPlates = document.getElementById('count-plates');
+  const elCountBread = document.getElementById('count-bread'), elFeedback = document.getElementById('feedback-popup');
+  const elFeedbackIcon = document.getElementById('feedback-icon'), elFeedbackText = document.getElementById('feedback-text');
+
+  document.getElementById('start-btn').addEventListener('click', () => {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playTone(520, 0.15);
+    elStart.style.display = 'none';
+    elGame.style.display = 'flex';
+    spawnCustomer();
+  });
+
+  function spawnCustomer() {
+    if (plates <= 0) return endGame();
+    resetOrderState();
+    customerActive = true; angryShown = false; elapsed = 0;
+    elTimer.textContent = '0'; elTimerBadge.className = 'badge';
+    elCustomerEmoji.textContent = customers[Math.floor(Math.random() * customers.length)];
+    elCustomer.style.display = 'flex'; elPrepRect.style.display = 'flex';
+    playTone(440, 0.18, 'triangle');
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      elapsed++;
+      elTimer.textContent = elapsed;
+      if (elapsed >= 5 && elapsed <= 6) elTimerBadge.className = 'badge warn';
+      else if (elapsed >= 7) elTimerBadge.className = 'badge danger';
+      if (elapsed > 8 && !angryShown) {
+        angryShown = true;
+        showFeedback('😡', 'الزبون غاضب! أسرع', 1400);
+        playTone(180, 0.3, 'sawtooth');
+      }
+    }, 1000);
+  }
+
+  function resetOrderState() {
+    state = { plate: false, foul: false, oil: false, salt: false, lemon: false, bread: false };
+    ['prep-plate-box','layer-foul','layer-oil','layer-salt','layer-lemon','prep-bread-box'].forEach(id => document.getElementById(id).style.display = 'none');
+    document.querySelectorAll('.item-btn').forEach(b => b.classList.remove('done'));
+  }
+
+  function showFeedback(icon, text, duration = 1200) {
+    elFeedbackIcon.textContent = icon; elFeedbackText.textContent = text; elFeedback.style.display = 'block';
+    setTimeout(() => { elFeedback.style.display = 'none'; }, duration);
+  }
+
+  function updateCounters() {
+    elPlatesLeft.textContent = plates; elCountPlates.textContent = plates; elCountBread.textContent = bread; elScore.textContent = score;
+  }
+
+  function checkComplete() {
+    if (state.plate && state.foul && state.oil && state.salt && state.lemon && state.bread) {
+      clearInterval(timerInterval); customerActive = false;
+      if (elapsed <= 4) { score += 10; showFeedback('❤️', '+10 نقاط', 1400); playTone(784, 0.25); }
+      else if (elapsed <= 6) { score += 5; showFeedback('👍', '+5 نقاط', 1400); playTone(659, 0.2); }
+      else if (elapsed <= 8) { score += 3; showFeedback('⭐', '+3 نقاط', 1400); playTone(523, 0.2); }
+      else { showFeedback('😡', 'تم التسليم متأخراً', 1400); playTone(220, 0.25, 'sawtooth'); }
+      updateCounters();
+      elCustomer.style.display = 'none'; elPrepRect.style.display = 'none';
+      setTimeout(plates > 0 ? spawnCustomer : endGame, 1500);
+    }
+  }
+
+  function endGame() { clearInterval(timerInterval); document.getElementById('final-score').textContent = score; document.getElementById('end-screen').style.display = 'flex'; }
+
+  document.getElementById('btn-plate').addEventListener('click', () => { if (!customerActive || state.plate || plates <= 0) return; state.plate = true; plates--; updateCounters(); document.getElementById('prep-plate-box').style.display = 'flex'; document.getElementById('btn-plate').classList.add('done'); playTone(500, 0.08); checkComplete(); });
+  document.getElementById('btn-foul').addEventListener('click', () => { if (!customerActive || !state.plate || state.foul) return; state.foul = true; document.getElementById('layer-foul').style.display = 'block'; document.getElementById('btn-foul').classList.add('done'); playTone(550, 0.08); checkComplete(); });
+  document.getElementById('btn-oil').addEventListener('click', () => { if (!customerActive || !state.plate || state.oil) return; state.oil = true; document.getElementById('layer-oil').style.display = 'block'; document.getElementById('btn-oil').classList.add('done'); playTone(600, 0.08); checkComplete(); });
+  document.getElementById('btn-salt').addEventListener('click', () => { if (!customerActive || !state.plate || state.salt) return; state.salt = true; document.getElementById('layer-salt').style.display = 'block'; document.getElementById('btn-salt').classList.add('done'); playTone(650, 0.08); checkComplete(); });
+  document.getElementById('btn-lemon').addEventListener('click', () => { if (!customerActive || !state.plate || state.lemon) return; state.lemon = true; document.getElementById('layer-lemon').style.display = 'block'; document.getElementById('btn-lemon').classList.add('done'); playTone(700, 0.08); checkComplete(); });
+  document.getElementById('btn-bread').addEventListener('click', () => { if (!customerActive || state.bread || bread <= 0) return; state.bread = true; bread--; updateCounters(); document.getElementById('prep-bread-box').style.display = 'block'; document.getElementById('btn-bread').classList.add('done'); playTone(580, 0.08); checkComplete(); });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+  }
+</script>
+</body>
+</html>
