@@ -1,0 +1,17 @@
+{
+  "name": "عربية الفول - الشيف مريم",
+  "short_name": "عربية الفول",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5e6",
+  "theme_color": "#d35400",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
